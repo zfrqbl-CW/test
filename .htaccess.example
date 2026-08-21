@@ -1,0 +1,24 @@
+# Cloudways Apache proxy configuration for Next.js
+#
+# Copy this file to your application's public_html/.htaccess
+# (or merge these rules into your existing .htaccess).
+#
+# Prerequisites:
+# 1. Apache mod_proxy must be enabled (contact Cloudways support if needed).
+# 2. Next.js must listen on the PORT below (default: 3000).
+# 3. Keep HOST=127.0.0.1 so the app binds locally.
+
+RewriteEngine On
+RewriteBase /
+
+# Do not proxy existing static files in public_html
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Forward all other traffic to the Next.js server
+RewriteRule ^(.*)$ http://127.0.0.1:3000/$1 [P,L]
+
+# Optional: preserve host header for apps that need it
+# RequestHeader set X-Forwarded-Proto "https"
+# RequestHeader set X-Forwarded-Port "443"
